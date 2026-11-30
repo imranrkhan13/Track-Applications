@@ -1,28 +1,36 @@
 /* Career Garden workspace: shared paper, ink and type with the landing page.
    Scoped deliberately: no marketing-page or authentication styles are changed. */
 .career-app {
-    --cg-ink: #1a1a2e;
-    --cg-muted: #7b7b8a;
-    --cg-line: #eaeaec;
+    /* One restrained system, close to supermemory: near-black ink, a white
+       navigable rail against a light-grey canvas, hairline borders and small
+       radii. The accent stays Career Garden's forest green. */
+    --cg-ink: #091120;
+    --cg-muted: #5b6472;
+    --cg-text-3: #858b96;
+    --cg-line: #e9e9eb;
+    --cg-line-strong: #d7d7db;
     --cg-paper: #ffffff;
-    --cg-green: #234c38;
+    --cg-canvas: #f5f5f5;
+    --cg-green: #17503a;
+    --cg-green-hover: #0f3d2c;
+    --cg-accent: #2c6e4f;
+    --cg-soft: #f1f2f4;
     --cg-lime: #e9eddc;
-    --cg-radius: 14px;
-    --cg-text-2: #4a4a58;
-    --cg-text-3: #8a8a98;
-    --cg-accent: #3e8e63;
-    --cg-border: #eaeaec;
-    --cg-font-sans: 'Inter', 'DM Sans', system-ui, sans-serif;
-    --cg-ease: cubic-bezier(.22, 1, .36, 1);
+    --cg-radius: 10px;
+    --cg-radius-sm: 8px;
+    --cg-border: #e9e9eb;
+    --cg-font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+    --cg-font-mono: 'Geist Mono', 'DM Mono', ui-monospace, monospace;
+    --cg-ease: cubic-bezier(.23, 1, .32, 1);
     display: grid;
-    grid-template-columns: 252px minmax(0, 1fr);
+    grid-template-columns: 264px minmax(0, 1fr);
     min-height: 100dvh;
-    /* The rail's background is painted on the shell so it spans the full page
-       height; the sticky column itself stays transparent on top of it. */
-    background: linear-gradient(to right, #fafafa 0 252px, #f5f5f7 252px);
+    /* The rail's white background is painted on the shell so it spans the full
+       page height; the sticky column itself stays transparent on top of it. */
+    background: linear-gradient(to right, #ffffff 0 264px, var(--cg-canvas) 264px);
     color: var(--cg-ink);
-    font: 400 .9375rem/1.55 'Manrope', 'Helvetica Neue', sans-serif;
-    letter-spacing: -.01em;
+    font: 400 .9375rem/1.55 var(--cg-font-sans);
+    letter-spacing: -.011em;
 }
 @keyframes cg-spin { to { transform: rotate(360deg); } }
 .career-app *, .career-app *::before, .career-app *::after { box-sizing: border-box; }
@@ -30,28 +38,28 @@
 .career-app :is(button, a, summary) { -webkit-tap-highlight-color: transparent; }
 .career-app button { cursor: pointer; }
 .career-app button:disabled { opacity: .5; cursor: not-allowed; }
-.career-app :focus-visible { outline: 3px solid #99782b; outline-offset: 4px; }
+.career-app :focus-visible { outline: 2px solid var(--cg-accent); outline-offset: 2px; border-radius: 4px; }
 .career-app :is(h1, h2, h3, p) { margin: 0; overflow-wrap: anywhere; }
-.career-app h2 { font: 500 1.7rem/1.25 'Newsreader', Georgia, serif; letter-spacing: -.025em; }
-.career-app h3 { font-size: 1rem; font-weight: 650; line-height: 1.5; }
+.career-app h2 { font: 500 1.7rem/1.25 'Newsreader', Georgia, serif; letter-spacing: -.02em; }
+.career-app h3 { font-size: 1rem; font-weight: 600; line-height: 1.5; }
 .career-app svg { width: 19px; height: 19px; flex-shrink: 0; stroke-width: 1.7; }
 .career-app small, .career-app .cg-small { font-size: .8125rem; line-height: 1.6; }
-.career-app .cg-muted { color: var(--cg-muted); font-size: 1rem; line-height: 1.65; }
-.career-app .cg-label { display: inline-block; color: var(--cg-muted); font-size: .75rem; font-weight: 600; letter-spacing: .1em; }
+.career-app .cg-muted { color: var(--cg-muted); font-size: .9375rem; line-height: 1.6; }
+.career-app .cg-label { display: inline-block; color: var(--cg-text-3); font-family: var(--cg-font-mono); font-size: .6875rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
 .career-app a:not(.cg-brand, .cg-skip) { color: var(--cg-green); display: inline-flex; align-items: center; gap: 6px; overflow-wrap: anywhere; text-underline-offset: 4px; }
 .career-app .cg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .career-app .cg-skip { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 16px; background: white; color: var(--cg-ink); }
 .career-app .cg-skip:focus { top: 8px; }
 
-/* Sidebar — clean, airy, modern. */
+/* Sidebar — a quiet rail: plain links on white, no cards, no chrome. */
 .career-app .cg-sidebar {
     position: sticky; top: 0;
     height: 100dvh; max-height: 100dvh;
     display: flex; flex-direction: column;
-    width: 252px; flex-shrink: 0;
-    padding: 24px 0 16px;
-    /* The rail's background comes from .career-app::before so it spans the
-       full page height instead of stopping at the fold. */
+    width: 264px; flex-shrink: 0;
+    padding: 22px 0 16px;
+    /* The rail's background comes from the shell gradient so it spans the full
+       page height instead of stopping at the fold. */
     background: transparent;
     border-right: 0;
     overflow-y: auto;
@@ -61,26 +69,26 @@
 }
 .career-app .cg-sidebar-top {
     display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 0 20px; margin-bottom: 20px;
+    gap: 10px; padding: 0 22px; margin-bottom: 26px;
 }
 .career-app .cg-brand {
-    display: flex; align-items: center; gap: 11px;
+    display: flex; align-items: center; gap: 10px;
     min-width: 0;
     text-decoration: none; color: inherit;
 }
 .career-app .cg-brand-icon {
     display: grid; place-items: center;
-    width: 32px; height: 32px; flex-shrink: 0;
-    border-radius: 10px;
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 7px;
     background: var(--cg-green);
     color: white;
     /* The landing page reuses .cg-brand; keep its shadow out of the sidebar. */
     box-shadow: none;
 }
-.career-app .cg-brand-icon svg { width: 18px; height: 18px; }
-.career-app .cg-brand-text { display: grid; gap: 1px; min-width: 0; }
-.career-app .cg-brand-text strong { font-size: .9375rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
-.career-app .cg-brand-text span { font-size: .6875rem; color: var(--cg-muted); white-space: nowrap; }
+.career-app .cg-brand-icon svg { width: 16px; height: 16px; }
+.career-app .cg-brand-text { display: grid; gap: 0; min-width: 0; }
+.career-app .cg-brand-text strong { font-size: .875rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; white-space: nowrap; }
+.career-app .cg-brand-text span { font-size: .6875rem; color: var(--cg-text-3); white-space: nowrap; }
 
 .career-app .cg-menu-toggle { display: none; }
 
@@ -91,118 +99,109 @@
 }
 .career-app .cg-sidebar-panel > nav { display: grid; gap: 2px; }
 
-/* Primary nav buttons */
+/* Primary nav — plain text links, active state by weight and ink, not a pill. */
 .career-app .cg-sidebar nav button {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%; min-height: 44px; padding: 8px 12px;
-    border: 0; border-radius: 10px;
-    background: transparent; color: #5e5e64;
+    display: flex; align-items: center; gap: 11px;
+    width: 100%; min-height: 38px; padding: 7px 12px;
+    border: 0; border-radius: 8px;
+    background: transparent; color: var(--cg-muted);
     font-size: .875rem; font-weight: 500;
     text-align: left; cursor: pointer;
-    transition: background .15s, color .15s, box-shadow .15s;
+    transition: background .15s var(--cg-ease), color .15s var(--cg-ease);
 }
 .career-app .cg-sidebar nav button:hover {
-    background: #ececef; color: #1a1a1e;
+    background: var(--cg-soft); color: var(--cg-ink);
 }
 .career-app .cg-sidebar nav button.selected {
-    color: #1a1a1e; background: #ffffff;
-    box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.04);
-    font-weight: 600;
+    color: var(--cg-ink); background: transparent; font-weight: 600;
 }
 .career-app .cg-nav-icon {
     display: grid; place-items: center;
-    width: 32px; height: 32px; flex-shrink: 0;
-    border-radius: 8px;
-    background: transparent;
-    transition: background .15s;
+    width: 18px; height: 18px; flex-shrink: 0;
+    color: var(--cg-text-3);
+    transition: color .15s var(--cg-ease);
 }
-.career-app .cg-nav-icon svg { width: 18px; height: 18px; stroke-width: 1.8; }
-.career-app .cg-sidebar nav button:hover .cg-nav-icon { background: #e4e4e8; }
-.career-app nav button.selected .cg-nav-icon { background: #eef4ea; color: #3e6b4f; }
+.career-app .cg-nav-icon svg { width: 17px; height: 17px; stroke-width: 1.7; }
+.career-app .cg-sidebar nav button:hover .cg-nav-icon { color: var(--cg-ink); }
+.career-app nav button.selected .cg-nav-icon { color: var(--cg-accent); }
 .career-app .cg-nav-label { flex: 1; min-width: 0; }
-.career-app .cg-nav-arrow { width: 16px; height: 16px; flex-shrink: 0; opacity: .5; }
+.career-app .cg-nav-arrow { width: 15px; height: 15px; flex-shrink: 0; opacity: .45; }
 
 /* Quick view section */
 .career-app .cg-nav-section-title {
     display: block; padding: 16px 14px 6px;
-    color: #a0a0a6; font-size: .6875rem; font-weight: 700;
-    letter-spacing: .08em; text-transform: uppercase;
-}
-.career-app .cg-nav-quick button .cg-nav-icon {
-    background: #f5f5f7;
-}
-.career-app .cg-nav-quick button:hover .cg-nav-icon {
-    background: #ebebee;
+    color: var(--cg-text-3); font-family: var(--cg-font-mono); font-size: .6875rem; font-weight: 500;
+    letter-spacing: .1em; text-transform: uppercase;
 }
 
 /* Spacer pushes user card to bottom */
 .career-app .cg-sidebar-spacer { flex: 1; min-height: 12px; }
 
-/* Sidebar metrics */
+/* Sidebar metrics — a thin, card-free summary. */
 .career-app .cg-side-metrics {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-    padding: 0 4px; margin-bottom: 6px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+    padding: 0 6px; margin-bottom: 10px;
 }
 .career-app .cg-metric {
-    display: grid; justify-items: center; gap: 3px;
-    padding: 12px 4px; border: 1px solid var(--cg-line); border-radius: 12px;
-    background: var(--cg-paper);
-    transition: border-color .15s, box-shadow .15s;
+    display: grid; gap: 2px;
+    padding: 8px 10px; border-radius: 8px;
+    background: var(--cg-soft);
 }
-.career-app .cg-metric:hover { border-color: #c8c8d0; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
 .career-app .cg-metric-value {
-    font-size: 1.15rem; font-weight: 700; letter-spacing: -.03em;
-    color: var(--cg-ink); line-height: 1;
+    font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em;
+    color: var(--cg-ink); line-height: 1.1; font-variant-numeric: tabular-nums;
 }
 .career-app .cg-metric-label {
-    font-size: .625rem; font-weight: 600; color: var(--cg-muted);
-    letter-spacing: .04em; text-transform: uppercase;
+    font-size: .625rem; font-weight: 500; color: var(--cg-text-3);
+    letter-spacing: .02em;
 }
 .career-app .cg-nav-badge {
     display: inline-grid; place-items: center;
     min-width: 20px; height: 20px; padding: 0 6px;
-    border-radius: 10px;
-    background: var(--cg-green); color: white;
-    font-size: .6875rem; font-weight: 700;
+    border-radius: 6px;
+    background: var(--cg-soft); color: var(--cg-muted);
+    font-size: .6875rem; font-weight: 600; font-variant-numeric: tabular-nums;
     margin-left: auto; flex-shrink: 0;
 }
+.career-app nav button.selected .cg-nav-badge { background: #e3ede7; color: var(--cg-green); }
 .career-app .cg-side-next {
-    display: flex; align-items: center; gap: 10px;
-    width: 100%; padding: 11px 12px; margin: 4px 0 10px;
-    border: 1px solid var(--cg-line); border-radius: 12px;
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; padding: 11px 12px; margin: 0 0 12px;
+    border: 1px solid var(--cg-line); border-radius: 10px;
     background: var(--cg-paper); color: var(--cg-ink);
     text-align: left; cursor: pointer; font: inherit;
-    transition: border-color .15s, box-shadow .15s;
+    transition: border-color .15s var(--cg-ease), background .15s var(--cg-ease);
 }
-.career-app .cg-side-next:hover { border-color: #c8c8d0; box-shadow: 0 2px 6px rgba(0,0,0,.04); }
-.career-app .cg-side-next > svg { color: #3e6b4f; flex-shrink: 0; }
+.career-app .cg-side-next:hover { border-color: var(--cg-line-strong); background: #fcfcfd; }
+.career-app .cg-side-next > svg { color: var(--cg-accent); flex-shrink: 0; margin-top: 1px; }
 .career-app .cg-side-next small {
-    display: block; color: var(--cg-muted); font-size: .6875rem;
+    display: block; color: var(--cg-text-3); font-size: .6875rem; line-height: 1.45;
 }
 .career-app .cg-side-next b {
     display: block; font-size: .8125rem; font-weight: 600;
-    margin-top: 1px;
+    margin: 1px 0; line-height: 1.4;
 }
 
-/* User card at bottom */
+/* Account at bottom */
 .career-app .cg-sidebar-user {
-    padding: 0 8px; margin-top: 8px;
+    padding: 10px 8px 0; margin-top: 8px;
+    border-top: 1px solid var(--cg-line);
 }
 .career-app .cg-user-card {
     display: flex; align-items: center; gap: 10px;
-    width: 100%; padding: 8px 10px;
-    border: 1px solid transparent; border-radius: 10px;
+    width: 100%; padding: 8px 8px;
+    border: 1px solid transparent; border-radius: 8px;
     background: transparent; color: inherit; cursor: pointer;
     text-align: left; font: inherit;
-    transition: background .15s;
+    transition: background .15s var(--cg-ease);
 }
-.career-app .cg-user-card:hover { background: #f3f3f5; }
+.career-app .cg-user-card:hover { background: var(--cg-soft); }
 .career-app .cg-user-avatar {
     display: grid; place-items: center;
-    width: 32px; height: 32px; flex-shrink: 0;
+    width: 30px; height: 30px; flex-shrink: 0;
     border-radius: 50%;
-    background: #e0e0e5; color: #4a4a52;
-    font-size: .75rem; font-weight: 700;
+    background: var(--cg-green); color: #fff;
+    font-size: .6875rem; font-weight: 600;
 }
 .career-app .cg-user-info { min-width: 0; }
 .career-app .cg-user-info strong {
@@ -210,208 +209,212 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .career-app .cg-user-info small {
-    display: block; font-size: .6875rem; color: var(--cg-muted);
+    display: block; font-size: .6875rem; color: var(--cg-text-3);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .career-app .cg-signout-btn {
     display: flex; align-items: center; gap: 8px;
-    width: 100%; min-height: 36px; padding: 6px 10px; margin-top: 4px;
+    width: 100%; min-height: 34px; padding: 6px 8px;
     border: 0; border-radius: 8px;
-    background: transparent; color: #8e8e96;
+    background: transparent; color: var(--cg-text-3);
     font-size: .8125rem; cursor: pointer;
-    transition: color .15s;
+    transition: color .15s var(--cg-ease), background .15s var(--cg-ease);
 }
-.career-app .cg-signout-btn:hover { color: #d94a4a; }
+.career-app .cg-signout-btn:hover { color: var(--cg-ink); background: var(--cg-soft); }
 
 /* Main content — clean, spacious. */
 .career-app .cg-main {
     grid-column: 2; grid-row: 1;
     width: 100%; max-width: 1240px; min-width: 0;
-    margin: 0; padding: 36px clamp(24px, 3.5vw, 48px) 64px;
+    margin: 0; padding: 34px clamp(24px, 3.5vw, 52px) 72px;
 }
-.career-app .cg-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.career-app .cg-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
 .career-app .cg-header > div { min-width: 0; }
-.career-app .cg-header h1 { margin: 4px 0 0; font-size: 1.75rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: var(--cg-ink); }
-.career-app .cg-header p { color: var(--cg-muted); max-width: 65ch; font-size: .875rem; margin-top: 4px; }
+.career-app .cg-header h1 { margin: 6px 0 0; font-size: 2rem; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; color: var(--cg-ink); }
+.career-app .cg-header p { color: var(--cg-muted); max-width: 65ch; font-size: .9375rem; margin-top: 7px; }
 .career-app .cg-header.is-role h1 { font-size: 1.5rem; max-width: 34ch; }
 .career-app .cg-header.is-role > .cg-primary { flex-shrink: 0; }
-.career-app .cg-surface { min-width: 0; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: var(--cg-radius); padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
-.career-app .cg-section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; min-width: 0; }
+.career-app .cg-surface { min-width: 0; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 12px; padding: 24px; }
+.career-app .cg-section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; min-width: 0; }
 .career-app .cg-section-head > div { min-width: 0; }
-.career-app .cg-section-head h2 { max-width: none; font-size: 1.15rem; font-weight: 650; letter-spacing: -.015em; }
+.career-app .cg-section-head h2 { max-width: none; font-size: 1.125rem; font-weight: 600; letter-spacing: -.015em; }
 .career-app .cg-stack { display: grid; align-content: start; gap: 16px; min-width: 0; }
 .career-app .cg-detail-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr); align-items: start; gap: 16px; }
 .career-app .cg-detail-grid > * { min-width: 0; }
-.career-app .cg-detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.career-app .cg-detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 18px; }
 .career-app .cg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.career-app :is(.cg-primary, .cg-secondary, .cg-danger) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; max-width: 100%; padding: 8px 16px; border: 1px solid transparent; border-radius: 10px; font-size: .8125rem; font-weight: 600; line-height: 1.5; text-align: center; transition: background .15s, border-color .15s, box-shadow .15s; }
-.career-app .cg-primary { color: white; background: var(--cg-green); border-color: var(--cg-green); }
-.career-app .cg-primary:hover { background: #153725; }
-.career-app .cg-secondary { color: var(--cg-ink); background: #f5f5f7; border-color: var(--cg-line); }
-.career-app .cg-secondary:hover { background: #eeeef0; border-color: #d0d0d5; }
-.career-app .cg-danger { color: #d94a4a; background: #fff5f5; border-color: #f5d5d5; }
-.career-app .cg-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border: 1px solid var(--cg-line); border-radius: 10px; background: transparent; color: var(--cg-ink); }
-.career-app .cg-icon-btn:hover { background: #f5f5f7; }
-.career-app .cg-text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 0; border: 0; color: var(--cg-green); background: transparent; font-size: .8125rem; font-weight: 600; }
-.career-app .cg-notice, .career-app .cg-error { padding: 12px 16px; margin-bottom: 16px; border-radius: 10px; font-size: .8125rem; overflow-wrap: anywhere; }
-.career-app .cg-notice { border: 1px solid #e0e0e5; background: #f8f8fa; }
-.career-app .cg-error { color: #d94a4a; background: #fffafa; border-color: #f5d5d5; }
-.career-app .cg-save-status { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: .8125rem; overflow-wrap: anywhere; }
+.career-app :is(.cg-primary, .cg-secondary, .cg-danger) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; max-width: 100%; padding: 8px 15px; border: 1px solid transparent; border-radius: 8px; font-size: .8125rem; font-weight: 600; line-height: 1.5; text-align: center; transition: background .15s var(--cg-ease), border-color .15s var(--cg-ease), box-shadow .15s var(--cg-ease); }
+.career-app .cg-primary { color: #fff; background: var(--cg-green); border-color: var(--cg-green); }
+.career-app .cg-primary:hover { background: var(--cg-green-hover); }
+.career-app .cg-secondary { color: var(--cg-ink); background: var(--cg-paper); border-color: var(--cg-line-strong); }
+.career-app .cg-secondary:hover { background: var(--cg-soft); border-color: #c0c0c6; }
+.career-app .cg-danger { color: #c0392b; background: var(--cg-paper); border-color: #e7c6c0; }
+.career-app .cg-danger:hover { background: #fdf5f3; }
+.career-app .cg-icon-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid var(--cg-line-strong); border-radius: 8px; background: var(--cg-paper); color: var(--cg-muted); transition: color .15s var(--cg-ease), background .15s var(--cg-ease), border-color .15s var(--cg-ease); }
+.career-app .cg-icon-btn:hover { color: var(--cg-ink); background: var(--cg-paper); border-color: #c0c0c6; }
+.career-app .cg-text-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 0; border: 0; color: var(--cg-ink); background: transparent; font-size: .8125rem; font-weight: 600; }
+.career-app .cg-text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.career-app .cg-notice, .career-app .cg-error { padding: 11px 14px; margin-bottom: 16px; border-radius: 8px; font-size: .8125rem; overflow-wrap: anywhere; }
+.career-app .cg-notice { border: 1px solid var(--cg-line); background: var(--cg-soft); color: var(--cg-muted); }
+.career-app .cg-error { color: #c0392b; background: #fdf5f3; border-color: #e7c6c0; }
+.career-app .cg-save-status { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: .8125rem; color: var(--cg-muted); overflow-wrap: anywhere; }
 
 /* Compact stage filters. */
 .career-app .cg-stage-overview { margin-bottom: 16px; border-block: 1px solid var(--cg-line); }
 .career-app .cg-stage-overview > summary { padding: 12px 0; font-weight: 600; font-size: .875rem; }
 .career-app .cg-stage-overview > summary > span { margin-left: 10px; color: var(--cg-muted); font-weight: 400; font-size: .8125rem; }
-.career-app [data-stage='Saved'] { --stage-bg: #f0f0f3; --stage-ink: #59604b; }
-.career-app [data-stage='Applied'] { --stage-bg: #e9efdf; --stage-ink: #425c35; }
-.career-app [data-stage='Screening'] { --stage-bg: #f5eddb; --stage-ink: #785b2b; }
-.career-app [data-stage='Interview'] { --stage-bg: #e8eef0; --stage-ink: #3d5866; }
-.career-app [data-stage='Offer'] { --stage-bg: #e1ede1; --stage-ink: #2f633e; }
-.career-app [data-stage='Rejected'] { --stage-bg: #f3e9e3; --stage-ink: #805644; }
-.career-app .cg-stage { display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; padding: 5px 9px; background: var(--stage-bg, #ebeee2); color: var(--stage-ink, var(--cg-ink)); font-size: .875rem; font-weight: 550; }
+.career-app [data-stage='Saved'] { --stage-bg: #f1f2f4; --stage-ink: #4b5563; --stage-dot: #9aa3af; }
+.career-app [data-stage='Applied'] { --stage-bg: #eef3ea; --stage-ink: #425c35; --stage-dot: #7d9b6b; }
+.career-app [data-stage='Screening'] { --stage-bg: #f6efdd; --stage-ink: #785b2b; --stage-dot: #c39a4c; }
+.career-app [data-stage='Interview'] { --stage-bg: #eaf0f3; --stage-ink: #3d5866; --stage-dot: #5f8ba3; }
+.career-app [data-stage='Offer'] { --stage-bg: #e7f0e9; --stage-ink: #235c3c; --stage-dot: #3f8b5f; }
+.career-app [data-stage='Rejected'] { --stage-bg: #f3ebe7; --stage-ink: #805644; --stage-dot: #b58268; }
+.career-app .cg-stage { display: inline-flex; align-items: center; gap: 7px; border-radius: 6px; padding: 4px 9px; background: var(--stage-bg, #f1f2f4); color: var(--stage-ink, var(--cg-ink)); font-size: .8125rem; font-weight: 500; }
+.career-app .cg-stage[data-stage]::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--stage-dot, #9aa3af); flex-shrink: 0; }
 .career-app .cg-stage svg { width: 15px; height: 15px; }
-.career-app .cg-next-banner { display: flex; align-items: center; gap: 14px; width: 100%; min-width: 0; margin-bottom: 16px; padding: 14px 18px; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 12px; color: var(--cg-ink); text-align: left; box-shadow: 0 1px 2px rgba(0,0,0,.03); transition: border-color .15s, box-shadow .15s; }
+.career-app .cg-next-banner { display: flex; align-items: center; gap: 14px; width: 100%; min-width: 0; margin-bottom: 16px; padding: 15px 18px; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 12px; color: var(--cg-ink); text-align: left; transition: border-color .15s var(--cg-ease), background .15s var(--cg-ease); }
 .career-app .cg-next-banner > span:not(.cg-next-icon) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .career-app .cg-next-banner :is(b, small) { display: block; }
-.career-app .cg-next-banner small { margin-bottom: 2px; font-size: .75rem; color: var(--cg-muted); }
+.career-app .cg-next-banner small { margin-bottom: 3px; font-size: .6875rem; font-family: var(--cg-font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cg-text-3); }
 .career-app .cg-next-banner b { font-size: .9375rem; font-weight: 600; }
-.career-app .cg-next-banner b > span { font-weight: 400; }
-.career-app .cg-next-banner:hover { border-color: #c8c8d0; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
-.career-app .cg-next-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; background: #eef4ea; color: #3e6b4f; }
+.career-app .cg-next-banner b > span { font-weight: 400; color: var(--cg-muted); }
+.career-app .cg-next-banner:hover { border-color: var(--cg-line-strong); background: #fcfcfd; }
+.career-app .cg-next-icon { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 9px; background: #eef3ea; color: var(--cg-accent); }
 .career-app .cg-next-icon svg { width: 17px; height: 17px; }
-.career-app .cg-overdue-note { display: flex; align-items: center; gap: 7px; margin: -6px 0 16px; color: #a45a4a; font-size: .8125rem; }
+.career-app .cg-overdue-note { display: flex; align-items: center; gap: 7px; margin: -6px 0 16px; color: #b1503a; font-size: .8125rem; }
 .career-app .cg-overdue-note svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 /* Workflow tabs */
-.career-app .cg-workflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--cg-line); border-radius: 12px; background: #f5f5f7; }
-.career-app .cg-workflow button { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px; border: 1px solid transparent; border-radius: 9px; text-align: left; color: var(--cg-muted); background: transparent; }
-.career-app .cg-workflow button.active { background: var(--cg-paper); color: var(--cg-ink); border-color: #dddde3; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-.career-app .cg-workflow button:hover:not(.active) { background: #eaeaed; color: var(--cg-ink); }
-.career-app .cg-workflow-number { display: grid; place-items: center; flex: 0 0 22px; font-size: .75rem; color: var(--cg-muted); }
+.career-app .cg-workflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding: 4px; margin-bottom: 22px; border: 1px solid var(--cg-line); border-radius: 10px; background: var(--cg-soft); }
+.career-app .cg-workflow button { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 10px; border: 1px solid transparent; border-radius: 8px; text-align: left; color: var(--cg-muted); background: transparent; transition: background .15s var(--cg-ease), color .15s var(--cg-ease); }
+.career-app .cg-workflow button.active { background: var(--cg-paper); color: var(--cg-ink); border-color: var(--cg-line); }
+.career-app .cg-workflow button:hover:not(.active) { color: var(--cg-ink); }
+.career-app .cg-workflow-number { display: grid; place-items: center; flex: 0 0 22px; font-family: var(--cg-font-mono); font-size: .75rem; color: var(--cg-text-3); }
 .career-app .cg-workflow-number svg { width: 16px; height: 16px; }
-.career-app .cg-workflow b { display: block; font-size: .875rem; font-weight: 650; }
+.career-app .cg-workflow button.active .cg-workflow-number { color: var(--cg-accent); }
+.career-app .cg-workflow b { display: block; font-size: .875rem; font-weight: 600; }
 .career-app .cg-workflow small { display: block; margin-top: 3px; font-size: .75rem; overflow-wrap: anywhere; }
 
 /* Jobs and overview lists. */
 .career-app .cg-stats-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
-.career-app .cg-stat { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid var(--cg-line); border-radius: 12px; background: var(--cg-paper); box-shadow: 0 1px 2px rgba(0,0,0,.03); }
-.career-app .cg-stats-bar .cg-stat-symbol { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; }
+.career-app .cg-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 13px; padding: 16px 18px; border: 1px solid var(--cg-line); border-radius: 12px; background: var(--cg-paper); }
+.career-app .cg-stats-bar .cg-stat-symbol { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 9px; background: var(--cg-soft); color: var(--cg-muted); }
 .career-app .cg-stats-bar .cg-stat-symbol svg { width: 16px; height: 16px; }
-.career-app .cg-stats-bar b { display: block; font-size: 1.25rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
-.career-app .cg-stats-bar small { display: block; color: var(--cg-muted); font-size: .75rem; margin-top: 2px; }
-.career-app .cg-stat-jobs { background: #eef4ea; color: #425c35; }
-.career-app .cg-stat-prep { background: #fdf4e4; color: #7a5a1e; }
-.career-app .cg-stat-practice { background: #eaf0f5; color: #3d5866; }
-.career-app .cg-stat-offer { background: #e6f0e6; color: #2f633e; }
+.career-app .cg-stats-bar b { display: block; font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.career-app .cg-stats-bar small { display: block; color: var(--cg-muted); font-size: .75rem; margin-top: 3px; }
+.career-app .cg-stat.is-primary .cg-stat-symbol { background: #eef3ea; color: var(--cg-accent); }
+.career-app .cg-stat-jobs, .career-app .cg-stat-prep, .career-app .cg-stat-practice, .career-app .cg-stat-offer { background: var(--cg-soft); color: var(--cg-muted); }
 
 /* Dashboard overview: pipeline beside interview readiness. */
 .career-app .cg-overview-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 16px; margin-bottom: 16px; align-items: start; }
 .career-app .cg-overview-grid > * { min-width: 0; }
-.career-app .cg-pipeline, .career-app .cg-readiness { background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: var(--cg-radius); padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
-.career-app .cg-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-.career-app .cg-panel-head h2 { font-size: 1.0625rem; font-weight: 650; letter-spacing: -.015em; }
+.career-app .cg-pipeline, .career-app .cg-readiness { background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 12px; padding: 20px; }
+.career-app .cg-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.career-app .cg-panel-head h2 { font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
 .career-app .cg-panel-head .cg-muted { font-size: .8125rem; }
 
 /* Pipeline: the six stages stay visible and act as filters. */
-.career-app .cg-stage-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.career-app .cg-stage-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .career-app .cg-stage-strip li { min-width: 0; }
-.career-app .cg-stage-strip button { display: grid; gap: 2px; width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--cg-line); border-radius: 10px; background: transparent; text-align: left; color: var(--cg-ink); transition: border-color .15s, background .15s; }
-.career-app .cg-stage-index { font-size: .625rem; font-weight: 700; letter-spacing: .08em; color: var(--cg-muted); }
+.career-app .cg-stage-strip button { display: grid; gap: 3px; width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--cg-line); border-radius: 10px; background: transparent; text-align: left; color: var(--cg-ink); transition: border-color .15s var(--cg-ease), background .15s var(--cg-ease); }
+.career-app .cg-stage-index { font-family: var(--cg-font-mono); font-size: .625rem; font-weight: 500; letter-spacing: .06em; color: var(--cg-text-3); }
 .career-app .cg-stage-name { font-size: .8125rem; font-weight: 600; line-height: 1.3; overflow-wrap: break-word; }
-.career-app .cg-stage-alias { font-size: .6875rem; font-weight: 500; line-height: 1.2; color: var(--cg-muted); overflow-wrap: break-word; }
-.career-app .cg-stage-strip b { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
-.career-app .cg-stage-strip button:hover { background: #f5f5f7; border-color: #d4d4da; }
-.career-app .cg-stage-strip button.active { background: #f0f2ea; border-color: var(--cg-green); }
-.career-app .cg-stage-strip button.active .cg-stage-index { color: var(--cg-green); }
+.career-app .cg-stage-alias { font-size: .6875rem; font-weight: 400; line-height: 1.2; color: var(--cg-text-3); overflow-wrap: break-word; }
+.career-app .cg-stage-strip b { font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.career-app .cg-stage-strip button:hover { background: var(--cg-soft); border-color: var(--cg-line-strong); }
+.career-app .cg-stage-strip button.active { border-color: var(--cg-accent); background: #f4f8f5; }
+.career-app .cg-stage-strip button.active .cg-stage-index { color: var(--cg-accent); }
 
 /* Interview readiness: each interview and what it still needs. */
-.career-app .cg-readiness-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-
-.career-app .cg-readiness-list button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 1px solid var(--cg-line); border-radius: 10px; background: transparent; text-align: left; color: inherit; transition: border-color .15s, background .15s; }
-.career-app .cg-readiness-list button:hover { background: #f7f7f9; border-color: #d4d4da; }
+.career-app .cg-readiness-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.career-app .cg-readiness-list button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 10px 11px; border: 1px solid transparent; border-radius: 9px; background: transparent; text-align: left; color: inherit; transition: border-color .15s var(--cg-ease), background .15s var(--cg-ease); }
+.career-app .cg-readiness-list button:hover { background: var(--cg-soft); }
 .career-app .cg-readiness-list .cg-company-mark { width: 32px; height: 32px; font-size: .875rem; border-radius: 8px; }
 .career-app .cg-readiness-body { flex: 1; min-width: 0; }
 .career-app .cg-readiness-body b { display: block; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
 .career-app .cg-readiness-body small { display: block; color: var(--cg-muted); font-size: .75rem; overflow-wrap: anywhere; }
-.career-app .cg-readiness-state { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 4px 9px; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.career-app .cg-readiness-state { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding: 4px 9px; border-radius: 999px; font-size: .75rem; font-weight: 500; }
 .career-app .cg-readiness-state svg { width: 13px; height: 13px; }
-.career-app .cg-readiness-state[data-state='ready'] { background: #e7f2e4; color: #2c5b3a; }
-.career-app .cg-readiness-state[data-state='pending'] { background: #f9efd9; color: #7a5a1e; }
-.career-app .cg-readiness-note { display: flex; align-items: center; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cg-line); color: #7a5a1e; font-size: .8125rem; }
+.career-app .cg-readiness-state[data-state='ready'] { background: #e7f0e9; color: #235c3c; }
+.career-app .cg-readiness-state[data-state='pending'] { background: #f6efdd; color: #785b2b; }
+.career-app .cg-readiness-note { display: flex; align-items: center; gap: 7px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cg-line); color: #785b2b; font-size: .8125rem; }
 .career-app .cg-readiness-note svg { width: 15px; height: 15px; flex-shrink: 0; }
 
 /* Preparation readiness (Preparation tab): plan coverage and progress. */
-.career-app .cg-prep-ready { margin-bottom: 16px; padding: 18px 20px; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.career-app .cg-prep-ready { margin-bottom: 16px; padding: 20px; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 12px; }
 .career-app .cg-prep-ready-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.career-app .cg-prep-ready-stat { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 11px 13px; border: 1px solid var(--cg-line); border-radius: 11px; background: #fbfbfc; }
+.career-app .cg-prep-ready-stat { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 12px 14px; border: 1px solid var(--cg-line); border-radius: 10px; background: var(--cg-soft); }
 .career-app .cg-prep-ready-stat .cg-stat-symbol { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px; }
 .career-app .cg-prep-ready-stat .cg-stat-symbol svg { width: 16px; height: 16px; }
-.career-app .cg-prep-ready-stat b { display: block; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.career-app .cg-prep-ready-stat b { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .career-app .cg-prep-ready-stat small { display: block; font-size: .75rem; color: var(--cg-muted); }
 .career-app .cg-prep-progress { margin-top: 14px; }
-.career-app .cg-prep-progress-bar { height: 8px; border-radius: 999px; background: #ececed; overflow: hidden; }
-.career-app .cg-prep-progress-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--cg-green); transition: width .3s ease; }
-.career-app .cg-prep-progress small { display: block; margin-top: 7px; color: var(--cg-muted); font-size: .75rem; }
+.career-app .cg-prep-progress-bar { height: 6px; border-radius: 999px; background: var(--cg-soft); overflow: hidden; }
+.career-app .cg-prep-progress-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--cg-green); transition: width .3s var(--cg-ease); }
+.career-app .cg-prep-progress small { display: block; margin-top: 8px; color: var(--cg-muted); font-size: .75rem; }
 .career-app .cg-prep-empty { display: flex; align-items: flex-start; gap: 10px; margin: 0; color: var(--cg-muted); font-size: .875rem; }
-.career-app .cg-prep-empty svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; color: var(--cg-green); }
-.career-app .cg-prep-next { display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 14px; padding: 11px 13px; border: 1px solid var(--cg-line); border-radius: 11px; background: #fbfbfc; text-align: left; color: inherit; transition: border-color .15s, background .15s; }
-.career-app .cg-prep-next:hover { background: #f5f5f7; border-color: #d4d4da; }
+.career-app .cg-prep-empty svg { width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px; color: var(--cg-accent); }
+.career-app .cg-prep-next { display: flex; align-items: center; gap: 11px; width: 100%; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--cg-line); border-radius: 10px; background: var(--cg-soft); text-align: left; color: inherit; transition: border-color .15s var(--cg-ease), background .15s var(--cg-ease); }
+.career-app .cg-prep-next:hover { background: var(--cg-paper); border-color: var(--cg-line-strong); }
 .career-app .cg-prep-next > span:not(.cg-company-mark) { flex: 1; min-width: 0; }
 .career-app .cg-prep-next b { display: block; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
 .career-app .cg-prep-next small { display: block; color: var(--cg-muted); font-size: .75rem; overflow-wrap: anywhere; }
-.career-app .cg-prep-next svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--cg-muted); }
-.career-app .cg-prep-gap-note { display: flex; align-items: center; gap: 7px; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--cg-line); color: #7a5a1e; font-size: .8125rem; }
+.career-app .cg-prep-next svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--cg-text-3); }
+.career-app .cg-prep-gap-note { display: flex; align-items: center; gap: 7px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--cg-line); color: #785b2b; font-size: .8125rem; }
 .career-app .cg-prep-gap-note svg { width: 15px; height: 15px; flex-shrink: 0; }
-.career-app .cg-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--cg-line); }
+.career-app .cg-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 16px; margin-bottom: 4px; border-bottom: 1px solid var(--cg-line); }
 .career-app .cg-toolbar > .cg-search { flex: 1 1 220px; }
-.career-app .cg-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--cg-line); border-radius: 10px; padding: 8px 12px; background: #f9f9fb; }
+.career-app .cg-search { display: flex; align-items: center; gap: 8px; border: 1px solid var(--cg-line-strong); border-radius: 8px; padding: 8px 12px; background: var(--cg-paper); transition: border-color .15s var(--cg-ease), box-shadow .15s var(--cg-ease); }
 .career-app .cg-search input { font-size: .875rem; }
-.career-app .cg-search:focus-within { border-color: #b0b0ba; background: white; box-shadow: 0 0 0 3px rgba(0,0,0,.03); }
-.career-app .cg-segment { display: flex; gap: 1px; padding: 3px; border: 1px solid var(--cg-line); border-radius: 10px; }
-.career-app .cg-segment button { display: grid; place-items: center; width: 36px; height: 34px; border: 0; border-radius: 7px; background: transparent; color: var(--cg-muted); }
-.career-app .cg-segment button.active { background: #e8e8ec; color: var(--cg-ink); }
-.career-app .cg-job-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(110px, auto) minmax(110px, .55fr) 40px; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 8px; border: 1px solid var(--cg-line); border-radius: 12px; background: var(--cg-paper); box-shadow: 0 1px 2px rgba(0,0,0,.03); transition: border-color .15s, box-shadow .15s; }
-.career-app .cg-job-row:hover { border-color: #c8c8d0; box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.career-app .cg-search svg { color: var(--cg-text-3); }
+.career-app .cg-search:focus-within { border-color: var(--cg-accent); box-shadow: 0 0 0 3px rgba(44,110,79,.1); }
+.career-app .cg-segment { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--cg-line-strong); border-radius: 8px; }
+.career-app .cg-segment button { display: grid; place-items: center; width: 34px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--cg-text-3); transition: background .15s var(--cg-ease), color .15s var(--cg-ease); }
+.career-app .cg-segment button.active { background: var(--cg-soft); color: var(--cg-ink); }
+.career-app .cg-job-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(110px, auto) minmax(110px, .55fr) 40px; align-items: center; gap: 14px; padding: 14px 16px; margin-bottom: 8px; border: 1px solid var(--cg-line); border-radius: 10px; background: var(--cg-paper); transition: border-color .15s var(--cg-ease), background .15s var(--cg-ease); }
+.career-app .cg-job-row:hover { border-color: var(--cg-line-strong); background: #fcfcfd; }
 .career-app .cg-job-row > * { min-width: 0; }
 .career-app .cg-job-row-prep, .career-app .cg-job-row-mock { grid-template-columns: 40px minmax(0, 1fr) minmax(150px, .75fr) auto; }
-.career-app .cg-company-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #e8e8ec; border-radius: 10px; background: #f8f8fa; font-size: 1rem; font-weight: 700; color: var(--cg-ink); }
+.career-app .cg-company-mark { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--cg-line); border-radius: 9px; background: var(--cg-soft); font-size: 1rem; font-weight: 600; color: var(--cg-muted); }
 .career-app .cg-role-link { border: 0; background: transparent; padding: 0; font-size: .9375rem; font-weight: 600; line-height: 1.4; color: var(--cg-ink); text-align: left; overflow-wrap: anywhere; }
 .career-app .cg-role-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .career-app .cg-job-identity p { margin-top: 2px; color: var(--cg-muted); font-size: .8125rem; }
-.career-app .cg-dot-separator { padding: 0 5px; color: var(--cg-muted); }
-.career-app .cg-row-action { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 38px; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--cg-green); font-size: .8125rem; font-weight: 600; }
-.career-app .cg-row-action:hover { background: #eef4ea; border-color: #d5dce0; }
+.career-app .cg-dot-separator { padding: 0 5px; color: var(--cg-text-3); }
+.career-app .cg-row-action { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 38px; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--cg-accent); font-size: .8125rem; font-weight: 600; }
+.career-app .cg-row-action:hover { background: #eef3ea; }
 .career-app .cg-job-row-applications .cg-row-action > span { display: none; }
-.career-app .cg-inline-stage select { background: var(--stage-bg); color: var(--stage-ink); font-size: .8125rem; width: 120px; border: 0; }
+.career-app .cg-inline-stage select { background: var(--stage-bg); color: var(--stage-ink); font-size: .8125rem; width: 120px; border: 0; min-height: 34px; }
 .career-app .cg-next-cell, .career-app .cg-job-context { font-size: .8125rem; overflow-wrap: anywhere; }
 .career-app .cg-next-cell > span { display: block; }
 .career-app .cg-next-cell small { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: var(--cg-muted); font-size: .8125rem; }
 .career-app .cg-next-cell small svg { width: 13px; height: 13px; }
-.career-app .cg-next-cell.is-overdue small { color: #d94a4a; }
+.career-app .cg-next-cell.is-overdue small { color: #b1503a; }
 .career-app .cg-job-context { display: grid; gap: 6px; }
 .career-app .cg-job-context > span { display: flex; align-items: center; gap: 6px; }
 .career-app .cg-job-context small { color: var(--cg-muted); }
 .career-app .cg-job-context progress { margin: 0; height: 4px; }
 .career-app .cg-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; padding-top: 24px; align-items: start; }
-.career-app .cg-board > section { min-width: 0; padding: 12px; border-radius: 12px; background: #f1f1e7; }
-.career-app .cg-board h3 { display: flex; justify-content: space-between; padding-bottom: 12px; font-size: .875rem; }
+.career-app .cg-board > section { min-width: 0; padding: 12px; border-radius: 10px; background: var(--cg-soft); }
+.career-app .cg-board h3 { display: flex; justify-content: space-between; padding: 2px 2px 12px; font-size: .8125rem; font-weight: 600; }
+.career-app .cg-board h3 span { color: var(--cg-text-3); font-variant-numeric: tabular-nums; }
 .career-app .cg-board-card { min-width: 0; padding: 16px; margin-bottom: 12px; border: 1px solid var(--cg-line); border-radius: 10px; background: var(--cg-paper); }
 .career-app .cg-board-card > button { display: grid; gap: 8px; width: 100%; padding: 0; text-align: left; color: var(--cg-ink); border: 0; background: transparent; overflow-wrap: anywhere; }
 .career-app .cg-board-card > button > span:last-child, .career-app .cg-board-card p { font-size: .875rem; color: var(--cg-muted); }
 .career-app .cg-board-card p { margin-top: 16px; }
 .career-app .cg-board-card select { margin-top: 12px; }
-.career-app .cg-empty { display: grid; justify-items: center; gap: 16px; text-align: center; padding: 48px 12px; }
-.career-app .cg-empty > svg { width: 32px; height: 32px; }
+.career-app .cg-empty { display: grid; justify-items: center; gap: 16px; text-align: center; padding: 56px 12px; }
+.career-app .cg-empty > svg { width: 30px; height: 30px; color: var(--cg-accent); }
 .career-app .cg-empty :is(h2, p) { max-width: 440px; }
+.career-app .cg-empty h2 { font-size: 1.35rem; }
 .career-app .cg-empty p { color: var(--cg-muted); }
 
 /* Forms: readable controls, intrinsic grids, full-width small-screen dialog. */
 .career-app label { display: grid; gap: 8px; min-width: 0; font-size: .875rem; font-weight: 600; }
-.career-app :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 11px 12px; border: 1px solid #cdd2c5; border-radius: 8px; color: var(--cg-ink); background: #fffefa; font-size: 1rem; }
-.career-app :is(input:not([type=checkbox]), select, textarea):hover { border-color: #8f9e82; }
-.career-app :is(input:not([type=checkbox]), select, textarea):focus { border-color: #668451; }
+.career-app :is(input:not([type=checkbox]), select, textarea) { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; padding: 11px 12px; border: 1px solid var(--cg-line-strong); border-radius: 8px; color: var(--cg-ink); background: var(--cg-paper); font-size: 1rem; transition: border-color .15s var(--cg-ease), box-shadow .15s var(--cg-ease); }
+.career-app :is(input:not([type=checkbox]), select, textarea):hover { border-color: #c0c0c6; }
+.career-app :is(input:not([type=checkbox]), select, textarea):focus { border-color: var(--cg-accent); box-shadow: 0 0 0 3px rgba(44,110,79,.1); outline: none; }
 .career-app textarea { resize: vertical; line-height: 1.7; }
-.career-app :is(input, textarea)::placeholder { color: #798274; opacity: 1; }
+.career-app :is(input, textarea)::placeholder { color: var(--cg-text-3); opacity: 1; }
 .career-app label small { color: var(--cg-muted); font-weight: 400; }
 .career-app input[type=checkbox] { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--cg-green); flex-shrink: 0; }
 .career-app .cg-search input { padding: 0; border: 0; min-height: 26px; background: transparent; }
@@ -423,13 +426,13 @@
 .career-app details > label, .career-app details > .cg-form-grid { margin-top: 18px; }
 .career-app .cg-form > details, .career-app .cg-disclosure { padding: 0 16px 10px; border: 1px solid var(--cg-line); border-radius: 10px; }
 .career-app .cg-disclosure { margin-top: 18px; }
-.career-app.cg-dialog { display: block; position: fixed; inset: 0; margin: auto; width: min(720px, calc(100% - 32px)); max-height: calc(100dvh - 32px); min-height: 0; padding: 28px; overflow: auto; overscroll-behavior: contain; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 20px; color: var(--cg-ink); box-shadow: 0 24px 80px #1d34242e; }
+.career-app.cg-dialog { display: block; position: fixed; inset: 0; margin: auto; width: min(720px, calc(100% - 32px)); max-height: calc(100dvh - 32px); min-height: 0; padding: 28px; overflow: auto; overscroll-behavior: contain; background: var(--cg-paper); border: 1px solid var(--cg-line); border-radius: 14px; color: var(--cg-ink); box-shadow: 0 0 0 1px rgba(9,17,32,.04), 0 24px 64px rgba(9,17,32,.18); }
 .career-app.cg-dialog:not([open]) { display: none; }
 .career-app.cg-dialog { max-width: calc(100% - 16px); }
-.career-app.cg-dialog::backdrop { background: #132b2180; backdrop-filter: blur(3px); }
+.career-app.cg-dialog::backdrop { background: rgba(9,17,32,.32); backdrop-filter: blur(3px); }
 .career-app .cg-dialog-heading { position: sticky; top: -28px; z-index: 2; margin-top: -16px; padding: 16px 0; border-bottom: 1px solid var(--cg-line); background: var(--cg-paper); }
 .career-app.cg-dialog .cg-form > .cg-actions { position: sticky; bottom: -28px; z-index: 1; justify-content: flex-end; padding: 16px 0; margin-bottom: -16px; border-top: 1px solid var(--cg-line); background: var(--cg-paper); }
-.career-app .cg-role-plant { display: flex; align-items: center; gap: 12px; background: #edf0e1; padding: 16px; }
+.career-app .cg-role-plant { display: flex; align-items: center; gap: 12px; background: #eef3ea; padding: 16px; }
 .career-app .cg-role-plant .cg-plant-sprite { width: 96px; height: 118px; flex-shrink: 0; margin: 0; }
 .career-app .cg-role-plant p { font-size: .875rem; color: var(--cg-muted); margin-top: 8px; }
 .career-app .cg-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 22px 0; font-size: .875rem; }
@@ -479,17 +482,17 @@
 .career-app .cg-source > div { min-width: 0; }
 .career-app .cg-source p { color: var(--cg-muted); margin: 6px 0; font-size: 1rem; }
 .career-app .cg-practice { display: grid; gap: 22px; }
-.career-app .cg-practice > h2 { font: 500 clamp(1.65rem, 2.5vw, 2.1rem)/1.3 'Newsreader', Georgia, serif; }
+.career-app .cg-practice > h2 { font: 500 clamp(1.55rem, 2.4vw, 1.95rem)/1.3 'Newsreader', Georgia, serif; letter-spacing: -.02em; }
 .career-app .cg-timer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-block: 1px solid var(--cg-line); }
-.career-app .cg-timer > span { font-size: 1.7rem; font-variant-numeric: tabular-nums; }
+.career-app .cg-timer > span { font-size: 1.6rem; font-variant-numeric: tabular-nums; font-family: var(--cg-font-mono); }
 .career-app .cg-self-review { display: grid; gap: 18px; border-top: 1px solid var(--cg-line); padding-top: 24px; }
 .career-app .cg-attempt { border-bottom: 1px solid var(--cg-line); }
 .career-app .cg-attempt summary b { font-size: .875rem; font-weight: 600; }
 .career-app .cg-attempt small { display: block; color: var(--cg-muted); }
-.career-app .cg-coach-box { display: grid; gap: 16px; padding: 18px; border: 1px solid var(--cg-line); border-radius: 12px; background: #f2f3e9; font-size: 1rem; }
+.career-app .cg-coach-box { display: grid; gap: 16px; padding: 18px; border: 1px solid var(--cg-line); border-radius: 10px; background: var(--cg-soft); font-size: 1rem; }
 .career-app .cg-coach-box blockquote { margin: 12px 0; padding-left: 14px; border-left: 2px solid #afc392; overflow-wrap: anywhere; }
 .career-app .cg-loading > div { display: grid; gap: 16px; margin-top: 24px; }
-.career-app .cg-loading i { height: 60px; background: #eeefe5; border-radius: 8px; }
+.career-app .cg-loading i { height: 60px; background: var(--cg-soft); border-radius: 8px; }
 .career-app .cg-view { animation: career-enter .2s ease-out; }
 .career-app .cg-spin { animation: career-spin 1.4s linear infinite; }
 @keyframes career-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -514,11 +517,11 @@
     .career-app .cg-next-cell > span, .career-app .cg-next-cell small { white-space: normal; overflow-wrap: anywhere; }
 }
 @media (max-width: 64rem) {
-    .career-app { display: block; background: #f5f5f7; }
-    .career-app .cg-sidebar { position: static; height: auto; width: 100%; padding: 16px 20px; background: #fafafa; border-right: 0; border-bottom: 1px solid var(--cg-line); gap: 16px; overflow: visible; }
+    .career-app { display: block; background: var(--cg-canvas); }
+    .career-app .cg-sidebar { position: static; height: auto; width: 100%; padding: 16px 20px; background: var(--cg-paper); border-right: 0; border-bottom: 1px solid var(--cg-line); gap: 16px; overflow: visible; }
     .career-app .cg-sidebar-panel:not(.is-open) { display: none; }
     .career-app .cg-sidebar-panel { gap: 16px; }
-    .career-app .cg-menu-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--cg-line); border-radius: 10px; background: transparent; color: var(--cg-ink); font-size: .8125rem; }
+    .career-app .cg-menu-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; border: 1px solid var(--cg-line-strong); border-radius: 8px; background: var(--cg-paper); color: var(--cg-ink); font-size: .8125rem; }
     .career-app .cg-sidebar nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .career-app .cg-sidebar-spacer { display: none; }
     .career-app .cg-sidebar-user { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }

@@ -23,6 +23,11 @@ export default function Overview({ jobs, stage, onStage, nextJob, onOpen }) {
     });
     const needsPrep = interviews.length - ready.length;
 
+    // A first-time workspace has nothing to summarise yet: a wall of zeroed
+    // counters and empty panels reads as broken. The list's own empty state
+    // does the teaching, so render nothing here until a job exists.
+    if (!jobs.length) return null;
+
     return <>
         <section className="cg-stats-bar" aria-label="Workspace summary">
             <div className="cg-stat is-primary">
@@ -90,7 +95,7 @@ export default function Overview({ jobs, stage, onStage, nextJob, onOpen }) {
                             </li>;
                         })}
                     </ul>
-                    {needsPrep > 0 && <p className="cg-readiness-note"><Flame /> {needsPrep} role{needsPrep === 1 ? '' : 's'} still need a plan before the next round.</p>}
+                    {needsPrep > 0 && <p className="cg-readiness-note"><Flame /> {needsPrep} role{needsPrep === 1 ? '' : 's'} still need{needsPrep === 1 ? 's' : ''} a plan before the next round.</p>}
                 </>}
             </div>
         </section>
