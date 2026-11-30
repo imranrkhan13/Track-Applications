@@ -20,7 +20,7 @@ export default function Sidebar({ view, user, busy, onNavigate, onSignOut, stats
 
     const badgeFor = id => id === 'applications' ? s.active
         : id === 'mock' ? s.interviewing
-        : id === 'prep' ? s.offers
+        : id === 'prep' ? s.awaitingPlan
         : 0;
 
     return <aside className="cg-sidebar" onKeyDown={event => {
@@ -67,7 +67,7 @@ export default function Sidebar({ view, user, busy, onNavigate, onSignOut, stats
                     return <button key={item.id} aria-current={isActive(item.id) ? 'page' : undefined} className={isActive(item.id) ? 'selected' : ''} onClick={() => go(item.id)}>
                         <span className="cg-nav-icon">{item.icon}</span>
                         <span className="cg-nav-label">{item.label}</span>
-                        {badge > 0 && <span className="cg-nav-badge" aria-label={`${badge} ${item.label === 'Applications' ? 'active applications' : item.label === 'Practice' ? 'in interview' : 'offers'}`}>{badge}</span>}
+                        {badge > 0 && <span className="cg-nav-badge" aria-label={`${badge} ${item.id === 'applications' ? 'active applications' : item.id === 'mock' ? 'in interview' : 'awaiting a plan'}`}>{badge}</span>}
                         {isActive(item.id) && <ChevronRight className="cg-nav-arrow" />}
                     </button>;
                 })}
