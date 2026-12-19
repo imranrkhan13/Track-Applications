@@ -7,6 +7,9 @@ import { readPublicPage, sourceURL, textFromHTML } from './safe-source.mjs';
 import { fetchRobots, isAllowed } from './robots.mjs';
 import { adapterFor, defaultAdapter } from './sources/adapters.mjs';
 const DEFAULT_MIN_DELAY_MS = 1500;
+// Longest wait we will honour from a Crawl-delay directive, so one host cannot
+// stall a research run for minutes.
+export const MAX_CRAWL_DELAY_MS = 30000;
 const DEFAULT_MAX_PAGES = 5;
 const DEFAULT_MAX_DEPTH = 2;
 const DEFAULT_MAX_BYTES = 180000;
@@ -14,6 +17,14 @@ const DEFAULT_TIMEOUT_MS = 8000;
 
 // Per-host last-fetch timestamp (in-memory, not persisted).
 const hostClocks = new Map();
+
+// Delay before the next request to a host: the configured floor, raised by the
+// host's Crawl-delay when robots.txt asks for more, capped at MAX_CRAWL_DELAY_MS.
+export function effectiveDelayMs({ minDelayMs = DEFAULT_MIN_DELAY_MS, crawlDelayMs = 0, respectRobots = true } = {}) {
+    if (!respectRobots) return minDelayMs;
+    const asked = Number.isFinite(crawlDelayMs) && crawlDelayMs > 0 ? Math.min(crawlDelayMs, MAX_CRAWL_DELAY_MS) : 0;
+    return Math.max(minDelayMs, asked);
+}
 
 // Wait at least minDelayMs since last request to this host.
 async function pace(hostname, minDelayMs) {
@@ -25,7 +36,9 @@ async function pace(hostname, minDelayMs) {
 }
 
 // Fetch one page politely: check robots, wait min delay, SSRF-safe fetch.
-// Returns { status: 'read'|'thin'|'unavailable'|'disallowed', url, title?, text? }.
+// Robots is checked fail-closed: if robots.txt cannot be read, the page is not fetched.
+// readPage is injectable so tests can run this path without network access.
+// Returns { status: 'read'|'thin'|'unavailable'|'disallowed', url, title?, text?, note? }.
 export async function fetchPolite(raw, {
     allowedHosts,
     respectRobots = true,
@@ -34,19 +47,22 @@ export async function fetchPolite(raw, {
     timeoutMs = DEFAULT_TIMEOUT_MS,
     robotsCache,
     robotsTTL,
+    readPage = readPublicPage,
 } = {}) {
     let url;
     try { url = sourceURL(raw); } catch (e) { return { status: 'unavailable', url: raw, note: e.message }; }
 
     const hostname = url.hostname;
 
-    // Check robots.txt before fetching.
+    // Check robots.txt before fetching. Fail closed: a robots.txt we cannot read
+    // stops the fetch, and the reason travels with the result.
+    let crawlDelayMs = 0;
     if (respectRobots) {
         try {
             const parsed = await fetchRobots(url.origin, {
                 fetchPage: async (robotsUrl) => {
                     try {
-                        const page = await readPublicPage(robotsUrl, { allowedHosts: [robotsUrl, new URL(robotsUrl).hostname], maxBytes: 64000, timeoutMs: 5000 });
+                        const page = await readPage(robotsUrl, { allowedHosts: [robotsUrl, new URL(robotsUrl).hostname], maxBytes: 64000, timeoutMs: 5000 });
                         return { statusCode: 200, text: page.text };
                     } catch (e) {
                         // Treat as 404 if the fetch failed
@@ -55,22 +71,26 @@ export async function fetchPolite(raw, {
                 },
                 cache: robotsCache,
                 ttlMs: robotsTTL,
+                failOnUnavailable: true,
             });
-            if (!isAllowed(parsed, url.pathname || '/')) {
-                const delay = parsed.crawlDelayMs;
-                return { status: 'disallowed', url: url.href, note: `Blocked by robots.txt${delay ? ` (crawl-delay: ${delay}ms)` : ''}.` };
+            if (parsed.unavailable) {
+                return { status: 'unavailable', url: url.href, note: `robots.txt could not be retrieved (${parsed.reason}); page not fetched.` };
             }
-        } catch {
-            // Robots.txt check failed → skip this page (conservative).
-            return { status: 'unavailable', url: url.href, note: 'Could not verify robots.txt.' };
+            if (!isAllowed(parsed, url.pathname || '/')) {
+                return { status: 'disallowed', url: url.href, note: `Blocked by robots.txt${parsed.crawlDelayMs ? ` (crawl-delay: ${parsed.crawlDelayMs}ms)` : ''}.` };
+            }
+            crawlDelayMs = parsed.crawlDelayMs || 0;
+        } catch (e) {
+            // The robots check itself failed → skip this page (conservative).
+            return { status: 'unavailable', url: url.href, note: `Could not verify robots.txt: ${e.message}` };
         }
     }
 
-    // Pace requests to this host.
-    await pace(hostname, Math.max(minDelayMs, respectRobots ? 0 : minDelayMs));
+    // Pace requests to this host, honouring a Crawl-delay above the floor.
+    await pace(hostname, effectiveDelayMs({ minDelayMs, crawlDelayMs, respectRobots }));
 
     try {
-        const page = await readPublicPage(url.href, { allowedHosts, maxBytes, timeoutMs });
+        const page = await readPage(url.href, { allowedHosts, maxBytes, timeoutMs });
         // Prefer a site-specific adapter's parser so navigation, sidebars and
         // boilerplate do not pollute the extracted text. Fall back to the
         // generic strip when no adapter matches or the adapter yields nothing.
@@ -133,6 +153,7 @@ export async function crawlHost(seedUrls, {
     maxDepth = DEFAULT_MAX_DEPTH,
     maxBytes = DEFAULT_MAX_BYTES,
     timeoutMs = DEFAULT_TIMEOUT_MS,
+    readPage = readPublicPage,
 } = {}) {
     const seen = new Set();
     const results = [];
@@ -160,6 +181,7 @@ export async function crawlHost(seedUrls, {
             maxBytes,
             timeoutMs,
             robotsCache,
+            readPage,
         });
 
         const doc = { ...result, links: [] };

@@ -1,7 +1,9 @@
 // Robots Exclusion Protocol parser.
 // Compliant with Google's robots.txt spec: longest-match path rules,
 // Allow/Disallow, wildcards (*), end-of-path anchors ($), Crawl-delay, Sitemaps.
-// Fails open on 404 (no robots.txt = allow all); configurable on 5xx/timeout.
+// Fails open on 404 (no robots.txt = allow all). A 5xx or network failure is
+// configurable: callers that must not guess pass failOnUnavailable: true and
+// get a disallow-all result marked unavailable, with the reason attached.
 
 const USER_AGENT = 'CareerGardenResearch/2.0';
 
@@ -9,6 +11,19 @@ const USER_AGENT = 'CareerGardenResearch/2.0';
 const CACHE = new Map();
 // Default TTL for robots.txt cache (1 hour) — operator configurable.
 const DEFAULT_TTL_MS = 3_600_000;
+
+// Fail-closed result for a robots.txt that could not be read. The disallow-all
+// rule keeps isAllowed() honest, and unavailable/reason let the caller say why
+// the page was skipped instead of reporting it as a robots rule.
+function unavailableRobots(reason) {
+    return {
+        rules: [{ allow: false, regex: /./, raw: '/' }],
+        crawlDelayMs: null,
+        sitemaps: [],
+        unavailable: true,
+        reason,
+    };
+}
 
 // Join a path pattern to a regex string.
 // * matches any sequence of characters that are not /
@@ -130,35 +145,40 @@ export async function fetchRobots(origin, { fetchPage, cache = CACHE, ttlMs = DE
     if (cached && now - cached.fetchedAt < ttlMs) return cached.parsed;
 
     const robotsUrl = `${origin}/robots.txt`;
+    const open = { rules: [], crawlDelayMs: null, sitemaps: [] };
     let parsed;
     try {
         let result;
         try {
             result = await fetchPage(robotsUrl);
-        } catch {
-            // DNS/network failure → conservative
-            parsed = failOnUnavailable ? { rules: [{ allow: false, regex: /./, raw: '/' }], crawlDelayMs: null, sitemaps: [] } : { rules: [], crawlDelayMs: null, sitemaps: [] };
+        } catch (e) {
+            // DNS/network failure: never treat a host we cannot ask as open.
+            parsed = failOnUnavailable
+                ? unavailableRobots(`network error: ${e?.message || 'request failed'}`)
+                : open;
         }
         if (!parsed) {
             if (result.statusCode === 404 || result.statusCode === 410) {
                 // No robots.txt → allow all
-                parsed = { rules: [], crawlDelayMs: null, sitemaps: [] };
+                parsed = open;
             } else if (Math.floor(result.statusCode / 100) === 5 || !result.text) {
-                // 5xx / unreadable → conservative (disallow by default) or fail-open per config
+                // 5xx / unreadable → disallow by default, fail open only when the caller opted in
                 parsed = failOnUnavailable
-                    ? { rules: [{ allow: false, regex: /./, raw: '/' }], crawlDelayMs: null, sitemaps: [] }
-                    : { rules: [], crawlDelayMs: null, sitemaps: [] };
+                    ? unavailableRobots(`HTTP ${result.statusCode}${result.text ? '' : ' with an empty body'}`)
+                    : open;
             } else {
                 parsed = parseRobots(result.text);
             }
         }
-    } catch {
+    } catch (e) {
         parsed = failOnUnavailable
-            ? { rules: [{ allow: false, regex: /./, raw: '/' }], crawlDelayMs: null, sitemaps: [] }
-            : { rules: [], crawlDelayMs: null, sitemaps: [] };
+            ? unavailableRobots(`unexpected error: ${e?.message || 'unknown'}`)
+            : open;
     }
 
-    cache.set(origin, { parsed, fetchedAt: now });
+    // An unavailable result is not cached: a transient 5xx or DNS blip must not
+    // block the host for the whole TTL.
+    if (!parsed.unavailable) cache.set(origin, { parsed, fetchedAt: now });
     return parsed;
 }
 
