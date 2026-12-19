@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseRobots, isAllowed, fetchRobots, clearRobotsCache } from '../netlify/functions/lib/robots.mjs';
-import { discoverLinks, crawlHost, runScrapePlan, resetHostClocks } from '../netlify/functions/lib/scraper.mjs';
+import { discoverLinks, crawlHost, runScrapePlan, resetHostClocks, fetchPolite, effectiveDelayMs, MAX_CRAWL_DELAY_MS } from '../netlify/functions/lib/scraper.mjs';
 import { adapterFor, cleanHTML, BOARD_PROBES } from '../netlify/functions/lib/sources/adapters.mjs';
 import { sourceURL, textFromHTML } from '../netlify/functions/lib/safe-source.mjs';
 
@@ -119,6 +119,87 @@ test('fetchRobots: caches per host', async () => {
     await fetchRobots('https://example.com', { fetchPage });
     await fetchRobots('https://example.com', { fetchPage });
     assert.equal(calls, 1); // second call was cached
+});
+
+// ---------------------------------------------------------------------------
+// Robots fail-closed and Crawl-delay pacing
+// ---------------------------------------------------------------------------
+
+test('fetchRobots: a 5xx is marked unavailable and carries the reason', async () => {
+    clearRobotsCache();
+    const result = await fetchRobots('https://robots-5xx.test', {
+        fetchPage: async () => ({ statusCode: 503, text: '' }),
+        failOnUnavailable: true,
+    });
+    assert.equal(result.unavailable, true);
+    assert.match(result.reason, /503/);
+    assert.equal(isAllowed(result, '/jobs'), false);
+});
+
+test('fetchPolite: robots.txt 5xx blocks the page fetch and says why', async () => {
+    resetHostClocks();
+    clearRobotsCache();
+    const requested = [];
+    const readPage = async (url) => {
+        requested.push(url);
+        if (url.endsWith('/robots.txt')) throw new Error('robots.txt responded 503');
+        return { url, text: '<html><title>Careers</title><p>' + 'Hiring engineers and designers in Bengaluru. '.repeat(6) + '</p></html>' };
+    };
+    const result = await fetchPolite('https://blocked-robots.test/jobs', { readPage });
+    assert.equal(result.status, 'unavailable');
+    assert.match(result.note, /robots\.txt could not be retrieved/);
+    assert.deepEqual(requested, ['https://blocked-robots.test/robots.txt'], 'the page itself must not be fetched');
+});
+
+test('fetchPolite: a robots.txt network error also blocks the page', async () => {
+    resetHostClocks();
+    clearRobotsCache();
+    const requested = [];
+    const readPage = async (url) => {
+        requested.push(url);
+        if (url.endsWith('/robots.txt')) throw new Error('getaddrinfo ENOTFOUND');
+        return { url, text: 'page' };
+    };
+    const result = await fetchPolite('https://dns-failure.test/jobs', { readPage });
+    assert.equal(result.status, 'unavailable');
+    assert.match(result.note, /robots\.txt could not be retrieved/);
+    assert.equal(requested.length, 1);
+});
+
+test('fetchPolite: a 404 robots.txt still lets the page through', async () => {
+    resetHostClocks();
+    clearRobotsCache();
+    const requested = [];
+    const readPage = async (url) => {
+        requested.push(url);
+        if (url.endsWith('/robots.txt')) throw new Error('robots.txt 404 not found');
+        return { url, text: '<html><title>Careers</title><p>' + 'We are hiring across the engineering team this quarter. '.repeat(4) + '</p></html>' };
+    };
+    const result = await fetchPolite('https://no-robots.test/jobs', { readPage });
+    assert.equal(result.status, 'read');
+    assert.equal(requested.length, 2);
+});
+
+test('effectiveDelayMs: floor, Crawl-delay and ceiling', () => {
+    assert.equal(effectiveDelayMs({ minDelayMs: 1500, crawlDelayMs: null }), 1500);
+    assert.equal(effectiveDelayMs({ minDelayMs: 1500, crawlDelayMs: 10000 }), 10000);
+    assert.equal(effectiveDelayMs({ minDelayMs: 1500, crawlDelayMs: 500 }), 1500);
+    assert.equal(effectiveDelayMs({ minDelayMs: 1500, crawlDelayMs: 600000 }), MAX_CRAWL_DELAY_MS);
+    assert.equal(effectiveDelayMs({ minDelayMs: 1500, crawlDelayMs: 10000, respectRobots: false }), 1500);
+});
+
+test('fetchPolite: a Crawl-delay above the floor is honoured', async () => {
+    resetHostClocks();
+    clearRobotsCache();
+    const readPage = async (url) => (url.endsWith('/robots.txt')
+        ? { text: 'User-agent: *\nCrawl-delay: 1\n' }
+        : { url, text: '<html><title>Jobs</title><p>' + 'Engineering roles open in this office. '.repeat(6) + '</p></html>' });
+    const robotsCache = new Map();
+    await fetchPolite('https://slow-host.test/one', { readPage, robotsCache, minDelayMs: 0 });
+    const started = Date.now();
+    await fetchPolite('https://slow-host.test/two', { readPage, robotsCache, minDelayMs: 0 });
+    const waited = Date.now() - started;
+    assert.ok(waited >= 900, `expected the 1s Crawl-delay to be honoured, waited ${waited}ms`);
 });
 
 // ---------------------------------------------------------------------------
