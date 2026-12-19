@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "check:env": "node scripts/check-env.mjs",
+    "build": "npm run check:env && vite build",
     "lint": "eslint .",
     "test": "node --test tests/*.test.js",
     "smoke": "node scripts/smoke.mjs",
